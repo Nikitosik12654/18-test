@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#17121f">
+<title>Тест 18+ — кто лучше разбирается?</title>
+<style>
+:root{color-scheme:dark;--bg:#100d16;--panel:#1c1725;--panel2:#261f31;--text:#f7f1fb;--muted:#b9aec5;--pink:#ff6ba8;--purple:#aa8cff;--line:#3a3047;--good:#6ee0ad;--bad:#ff8493}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 20% 0%,#38203c 0,transparent 38%),radial-gradient(ellipse at 100% 30%,#22224a 0,transparent 35%),var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+main{width:min(720px,100%);margin:0 auto;padding:24px 18px 48px}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:26px}.brand{font-weight:800;letter-spacing:.04em}.tag{font-size:12px;color:#ffd2e4;border:1px solid #79445e;padding:5px 10px;border-radius:99px}
+.card{background:linear-gradient(145deg,rgba(38,31,49,.97),rgba(25,21,34,.97));border:1px solid var(--line);border-radius:24px;padding:clamp(22px,5vw,36px);box-shadow:0 20px 70px #0005}
+h1{font-size:clamp(30px,7vw,46px);line-height:1.08;margin:12px 0 14px;letter-spacing:-.04em}h2{font-size:25px;margin:0 0 8px}.lead{color:var(--muted);max-width:560px}.eyebrow{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--pink)}
+button,input{font:inherit}button{cursor:pointer;border:0;border-radius:14px;padding:13px 18px;font-weight:750;color:#1b1020;background:linear-gradient(100deg,var(--pink),#c49aff);transition:transform .15s,filter .15s}button:hover{filter:brightness(1.08);transform:translateY(-1px)}button:disabled{opacity:.45;cursor:not-allowed;transform:none}.secondary{background:var(--panel2);border:1px solid var(--line);color:var(--text)}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+input{width:100%;margin-top:7px;background:#120f19;border:1px solid var(--line);border-radius:12px;padding:13px 14px;color:var(--text);outline:none}input:focus{border-color:var(--purple)}label{display:block;font-weight:700;margin-top:20px}
+.notice{font-size:13px;color:var(--muted);border-left:3px solid var(--pink);padding:9px 12px;margin-top:22px;background:#ffffff08}
+.progressline{height:7px;background:#100d16;border-radius:20px;overflow:hidden;margin:12px 0 22px}.progress{height:100%;background:linear-gradient(90deg,var(--pink),var(--purple));width:0;transition:width .2s}
+.meta{display:flex;justify-content:space-between;color:var(--muted);font-size:13px}.question{font-size:clamp(21px,5vw,28px);font-weight:800;line-height:1.25;margin:20px 0}
+.answers{display:grid;gap:10px}.answer{display:flex;align-items:center;text-align:left;width:100%;background:#17131f;border:1px solid var(--line);color:var(--text);font-weight:600;padding:14px 15px;border-radius:14px}.answer:focus-visible,button:focus-visible{outline:3px solid #fff;outline-offset:3px}.answer.selected{border-color:var(--pink);background:#4b2940}.answer.correct{border-color:var(--good);background:#19392f}.answer.wrong{border-color:var(--bad);background:#48232c}
+.feedback{margin-top:14px;color:var(--muted);min-height:24px}.score{font-size:62px;font-weight:900;letter-spacing:-.06em;background:linear-gradient(90deg,var(--pink),var(--purple));color:transparent;background-clip:text}.resultbox{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin:18px 0}.small{font-size:13px;color:var(--muted)}.code{word-break:break-all;background:#100d16;border:1px dashed #6c597e;padding:12px;border-radius:12px;color:#f6d8e8;font-family:ui-monospace,monospace;font-size:13px}.hidden{display:none!important}.pill{display:inline-block;background:#35263b;color:#ffd4e6;padding:4px 9px;border-radius:99px;font-size:12px;font-weight:800}
+footer{text-align:center;color:#8f8499;font-size:12px;padding:18px}
+@media(max-width:480px){main{padding:16px 12px 36px}.card{border-radius:20px}.actions button{width:100%}}
+</style>
+</head>
+<body>
+<main>
+ <div class="top"><div class="brand">✦ QUIZ NIGHT</div><div class="tag">18+ · без откровенного контента</div></div>
+ <section class="card" id="start">
+  <div class="eyebrow">Парная викторина</div>
+  <h1>Кто лучше разбирается в индустрии 18+?</h1>
+  <p class="lead">30 вопросов о публичных взрослых исполнителях: сценические имена, страны и факты карьеры. Никаких интимных изображений или подробностей — только викторина.</p>
+  <label for="player">Как тебя называть?</label>
+  <input id="player" maxlength="24" placeholder="Например, Никита" autocomplete="nickname">
+  <div class="notice">Каждый проходит тест на своём телефоне. В конце сайт создаст код результата — отправьте коды друг другу, чтобы сравнить баллы. Результаты не отправляются на сервер.</div>
+  <div class="actions"><button id="begin">Начать тест →</button></div>
+ </section>
+ <section class="card hidden" id="quiz">
+  <div class="meta"><span id="counter">Вопрос 1 из 30</span><span id="playerLabel"></span></div>
+  <div class="progressline"><div class="progress" id="progress"></div></div>
+  <div class="eyebrow">Выбери один вариант</div>
+  <div class="question" id="question"></div>
+  <div class="answers" id="answers"></div>
+  <div class="feedback" id="feedback" aria-live="polite"></div>
+  <div class="actions"><button id="next" disabled>Дальше →</button></div>
+ </section>
+ <section class="card hidden" id="result">
+  <div class="eyebrow">Твой результат</div>
+  <h2 id="resultTitle">Готово!</h2>
+  <div class="resultbox"><div class="score" id="score">0/30</div><div><div id="resultText"></div><div class="small" id="resultPlayer"></div></div></div>
+  <p class="small">Твой код результата — отправь его второму участнику:</p>
+  <div class="code" id="shareCode"></div>
+  <div class="actions"><button id="copy">Скопировать код</button><button class="secondary" id="compareToggle">Сравнить с партнёром</button></div>
+  <div id="compareArea" class="hidden">
+   <label for="partnerCode">Вставь код результата партнёра</label>
+   <input id="partnerCode" placeholder="Вставь код сюда">
+   <div class="actions"><button id="compare">Сравнить результаты</button></div>
+   <div id="comparison" class="feedback" aria-live="polite"></div>
+  </div>
+  <div class="actions"><button class="secondary" id="restart">Пройти заново</button></div>
+ </section>
+</main>
+<footer>Развлекательная викторина. Имена относятся к публичным сценическим именам взрослых исполнителей.</footer>
+<script>
+const questions = [
+ {q:"Какое сценическое имя использует исполнительница, известная как Sasha Grey?",a:["Sasha Grey","Riley Reid","Mia Malkova","Jenna Jameson"],c:0},
+ {q:"Кто из перечисленных — сценическое имя актрисы, родившейся в России?",a:["Mia Malkova","Lana Rhoades","Abella Danger","Angela White"],c:0},
+ {q:"Какое настоящее имя обычно указывается у Jenna Jameson?",a:["Jenna Marie Massoli","Sasha Grey","Kendra Sunderland","Adriana Chechik"],c:0},
+ {q:"Кто из списка также известен как режиссёр и продюсер фильмов для взрослых?",a:["Stormy Daniels","Riley Reid","Mia Malkova","Emily Willis"],c:0},
+ {q:"Какую страну представляет австралийская исполнительница Angela White?",a:["Австралия","Канада","США","Бразилия"],c:0},
+ {q:"Какое имя является сценическим именем известной исполнительницы и модели Lana Rhoades?",a:["Lana Rhoades","Lena Paul","Kendra Sunderland","Abella Danger"],c:0},
+ {q:"Кто из перечисленных — американская исполнительница, получившая известность также в соцсетях?",a:["Riley Reid","Manu Rios","Mads Mikkelsen","Henry Cavill"],c:0},
+ {q:"Какое имя связано с документальным фильмом и мемуарами о карьере в индустрии для взрослых?",a:["Jenna Jameson","Emma Watson","Natalie Portman","Anne Hathaway"],c:0},
+ {q:"Кто из списка известен под сценическим именем Abella Danger?",a:["Abella Danger","Angela White","Mia Malkova","Jordi El Nino"],c:0},
+ {q:"Какой вариант — сценическое имя, а не обычное имя известного голливудского актёра?",a:["Johnny Sins","Tom Hanks","Ryan Gosling","Brad Pitt"],c:0},
+ {q:"Какую профессию помимо выступлений часто указывают для Stormy Daniels?",a:["Режиссёр","Профессиональный футболист","Астронавт","Шеф-повар"],c:0},
+ {q:"Кто из перечисленных известен под сценическим именем Johnny Sins?",a:["Steven Wolfe","Michael Douglas","James Franco","Chris Evans"],c:0},
+ {q:"Какой исполнитель также широко известен мемами и интернет-культурой?",a:["Johnny Sins","Daniel Day-Lewis","Keanu Reeves","Hugh Jackman"],c:0},
+ {q:"Какое имя ассоциируется с американской исполнительницей Kendra Sunderland?",a:["Kendra Sunderland","Kendra Wilkinson","Kendall Jenner","Kendra Scott"],c:0},
+ {q:"Какую страну часто указывают как родину Manuel Ferrara?",a:["Франция","Италия","Япония","Мексика"],c:0},
+ {q:"Кто из перечисленных — британская исполнительница?",a:["Jasmine Jae","Mia Malkova","Lana Rhoades","Abella Danger"],c:0},
+ {q:"Какое имя связано с исполнительницей, которая также известна как модель и интернет-персона?",a:["Mia Malkova","Meryl Streep","Gal Gadot","Zendaya"],c:0},
+ {q:"Кто из списка известен как исполнитель и режиссёр из Франции?",a:["Manuel Ferrara","Johnny Sins","Riley Reid","Sasha Grey"],c:0},
+ {q:"Какое имя — сценическое имя американской исполнительницы?",a:["Emily Willis","Emily Blunt","Emily Ratajkowski","Emily Watson"],c:0},
+ {q:"Кто из перечисленных известен под сценическим именем Alexis Texas?",a:["Alexis Texas","Lisa Ann","Tori Black","Brandi Love"],c:0},
+ {q:"Какое сценическое имя принадлежит исполнительнице, чьё имя часто связывают с Австралией?",a:["Angela White","Riley Reid","Sasha Grey","Abella Danger"],c:0},
+ {q:"Кто из перечисленных также занимался политической и общественной активностью в США?",a:["Stormy Daniels","Mia Malkova","Riley Reid","Jasmine Jae"],c:0},
+ {q:"Какое имя связано с американской исполнительницей, известной как Tori Black?",a:["Tori Black","Tori Amos","Tori Kelly","Tori Spelling"],c:0},
+ {q:"Какую страну связывают с исполнительницей Anissa Kate?",a:["Франция","Австралия","США","Швеция"],c:0},
+ {q:"Кто из перечисленных известен под сценическим именем Lisa Ann?",a:["Lisa Ann","Lisa Kudrow","Lisa Bonet","Lisa Ray"],c:0},
+ {q:"Какое имя является сценическим именем известного исполнителя и режиссёра?",a:["Rocco Siffredi","Roberto Benigni","Rocco Papaleo","Rocco Hunt"],c:0},
+ {q:"Из какой страны родом Rocco Siffredi?",a:["Италия","Испания","Германия","Португалия"],c:0},
+ {q:"Кто из перечисленных — исполнительница и предпринимательница из США?",a:["Jenna Jameson","Emma Stone","Jennifer Lawrence","Scarlett Johansson"],c:0},
+ {q:"Какое имя связано с исполнительницей, известной как Brandi Love?",a:["Brandi Love","Brandi Carlile","Brandi Glanville","Brandi Chastain"],c:0},
+ {q:"Кто из списка — исполнительница, получившая широкую известность в интернете в 2010-х?",a:["Lana Rhoades","Mia Farrow","Lana Del Rey","Lana Condor"],c:0}
+];
+// Перемешиваем варианты ответов, чтобы правильный вариант не стоял постоянно первым.
+let deck=[], index=0, score=0, chosen=null, playerName="", answersLog=[];
+const $=id=>document.getElementById(id);
+function shuffleOptions(q){const opts=q.a.map((v,i)=>({v,ok:i===q.c}));for(let i=opts.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[opts[i],opts[j]]=[opts[j],opts[i]];}return {...q,opts};}
+function show(id){["start","quiz","result"].forEach(x=>$(x).classList.toggle("hidden",x!==id));}
+$("begin").onclick=()=>{playerName=$("player").value.trim()||"Участник";deck=questions.map(shuffleOptions);index=0;score=0;answersLog=[];$("playerLabel").textContent=playerName;show("quiz");render();};
+function render(){const q=deck[index];chosen=null;$("counter").textContent=`Вопрос ${index+1} из ${deck.length}`;$("progress").style.width=`${index/deck.length*100}%`;$("question").textContent=q.q;$("feedback").textContent="";$("next").disabled=true;$("next").textContent=index===deck.length-1?"Узнать результат":"Дальше →";$("answers").innerHTML="";q.opts.forEach((o,i)=>{const b=document.createElement("button");b.className="answer";b.textContent=o.v;b.onclick=()=>select(i);$("answers").appendChild(b);});}
+function select(i){if(chosen!==null)return;chosen=i;const q=deck[index];const buttons=[...$("answers").children];buttons.forEach((b,j)=>{b.disabled=true;if(q.opts[j].ok)b.classList.add("correct");else if(j===i)b.classList.add("wrong");});const ok=q.opts[i].ok;if(ok)score++;answersLog.push(ok?1:0);$("feedback").textContent=ok?"Верно! ✨":"Не совсем. Правильный ответ подсвечен."; $("next").disabled=false;}
+$("next").onclick=()=>{if(index<deck.length-1){index++;render();}else finish();};
+function finish(){show("result");$("score").textContent=`${score}/30`;const pct=score/30;let msg=pct>=.8?"Отлично разбираешься — впечатляющий результат!":pct>=.5?"Неплохо! Есть что вспомнить и обсудить.":"Похоже, сегодня ты узнал(а) кое-что новое."; $("resultTitle").textContent=`${playerName}, тест пройден!`;$("resultText").textContent=msg;$("resultPlayer").textContent=`Правильных ответов: ${score} из 30`;$("progress").style.width="100%";const payload={n:playerName,s:score,t:30};const code=btoa(unescape(encodeURIComponent(JSON.stringify(payload))));$("shareCode").textContent=code;$("copy").textContent="Скопировать код";}
+$("copy").onclick=async()=>{try{await navigator.clipboard.writeText($("shareCode").textContent);$("copy").textContent="Скопировано ✓";}catch(e){const r=document.createRange();r.selectNodeContents($("shareCode"));const s=window.getSelection();s.removeAllRanges();s.addRange(r);$("copy").textContent="Выделено — скопируй";}};
+$("compareToggle").onclick=()=>$("compareArea").classList.toggle("hidden");
+$("compare").onclick=()=>{try{const p=JSON.parse(decodeURIComponent(escape(atob($("partnerCode").value.trim()))));if(typeof p.s!=="number"||typeof p.n!=="string")throw Error();const diff=score-p.s;let line=diff===0?"Ничья! У вас одинаковый результат.":diff>0?`${playerName} впереди на ${diff} балл(а/ов)!`:`${p.n} впереди на ${-diff} балл(а/ов)!`;$("comparison").textContent=`${playerName}: ${score}/30 · ${p.n}: ${p.s}/30. ${line}`;}catch(e){$("comparison").textContent="Не получилось прочитать код. Проверь, что он скопирован полностью.";}}
+$("restart").onclick=()=>{show("start");$("player").value=playerName;};
+</script>
+</body></html>
